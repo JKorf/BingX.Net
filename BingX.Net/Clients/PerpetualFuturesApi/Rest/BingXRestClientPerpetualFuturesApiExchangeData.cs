@@ -312,5 +312,88 @@ namespace BingX.Net.Clients.PerpetualFuturesApi
         }
 
         #endregion
+
+        #region Get Chart Supported Symbols
+
+        /// <inheritdoc />
+        public async Task<HttpResult<BingXChartSupportedSymbol[]>> GetChartSupportedSymbolsAsync(string? symbol = null, CancellationToken ct = default)
+        {
+            var parameters = new Parameters(BingXExchange._parameterSerializationSettings);
+            parameters.Add("symbol", symbol);
+            var request = _definitions.GetOrCreate(HttpMethod.Get, _baseClient.BaseAddress, "/openApi/swap/v1/quote/chartSymbols", BingXExchange.RateLimiter.RestMarket, 1, true);
+            return await _baseClient.SendAsync<BingXChartSupportedSymbol[]>(request, parameters, ct).ConfigureAwait(false);
+        }
+
+        #endregion
+
+        #region Get Liquidation Heatmap
+
+        /// <inheritdoc />
+        public async Task<HttpResult<BingXLiquidationHeatmap>> GetLiquidationHeatmapAsync(string symbol, TradingStatisticsInterval interval, CancellationToken ct = default)
+        {
+            var parameters = new Parameters(BingXExchange._parameterSerializationSettings);
+            parameters.Add("symbol", symbol);
+            parameters.Add("interval", interval);
+            var request = _definitions.GetOrCreate(HttpMethod.Get, _baseClient.BaseAddress, "/openApi/swap/v1/liquidation/heatmap", BingXExchange.RateLimiter.RestMarket, 1, true);
+            return await _baseClient.SendAsync<BingXLiquidationHeatmap>(request, parameters, ct).ConfigureAwait(false);
+        }
+
+        #endregion
+
+        #region Get Liquidation Levels
+
+        /// <inheritdoc />
+        public async Task<HttpResult<BingXLiquidationLevels>> GetLiquidationLevelsAsync(string symbol, CancellationToken ct = default)
+        {
+            var parameters = new Parameters(BingXExchange._parameterSerializationSettings);
+            parameters.Add("symbol", symbol);
+            var request = _definitions.GetOrCreate(HttpMethod.Get, _baseClient.BaseAddress, "/openApi/swap/v1/liquidation/levels", BingXExchange.RateLimiter.RestMarket, 1, true);
+            return await _baseClient.SendAsync<BingXLiquidationLevels>(request, parameters, ct).ConfigureAwait(false);
+        }
+
+        #endregion
+
+        #region Get Open Interest History
+
+        /// <inheritdoc />
+        public async Task<HttpResult<BingXOpenInterestHistory>> GetOpenInterestHistoryAsync(string symbol, TradingStatisticsInterval interval, CancellationToken ct = default)
+        {
+            var parameters = new Parameters(BingXExchange._parameterSerializationSettings);
+            parameters.Add("symbol", symbol);
+            parameters.Add("interval", interval);
+            var request = _definitions.GetOrCreate(HttpMethod.Get, _baseClient.BaseAddress, "/openApi/swap/v1/openInterest/history", BingXExchange.RateLimiter.RestMarket, 1, true);
+            return await _baseClient.SendAsync<BingXOpenInterestHistory>(request, parameters, ct).ConfigureAwait(false);
+        }
+
+        #endregion
+
+        #region Get Liquidation Statistics
+
+        /// <inheritdoc />
+        public async Task<HttpResult<BingXLiquidationStatistics>> GetLiquidationStatisticsAsync(string symbol, TradingStatisticsInterval interval, CancellationToken ct = default)
+        {
+            var parameters = new Parameters(BingXExchange._parameterSerializationSettings);
+            parameters.Add("symbol", symbol);
+            parameters.Add("interval", interval);
+            var request = _definitions.GetOrCreate(HttpMethod.Get, _baseClient.BaseAddress, "/openApi/swap/v1/liquidation/statistics", BingXExchange.RateLimiter.RestMarket, 1, true);
+            return await _baseClient.SendAsync<BingXLiquidationStatistics>(request, parameters, ct).ConfigureAwait(false);
+        }
+
+        #endregion
+
+        #region Get Long Short Ratio History
+
+        /// <inheritdoc />
+        public async Task<HttpResult<BingXLongShortRatioHistory>> GetLongShortRatioHistoryAsync(string symbol, TradingStatisticsInterval interval, LongShortRatioType? ratioType = null, CancellationToken ct = default)
+        {
+            var parameters = new Parameters(BingXExchange._parameterSerializationSettings);
+            parameters.Add("symbol", symbol);
+            parameters.Add("interval", interval);
+            parameters.Add("ratioType", ratioType);
+            var request = _definitions.GetOrCreate(HttpMethod.Get, _baseClient.BaseAddress, "/openApi/swap/v1/longShortRatio/history", BingXExchange.RateLimiter.RestMarket, 1, true);
+            return await _baseClient.SendAsync<BingXLongShortRatioHistory>(request, parameters, ct).ConfigureAwait(false);
+        }
+
+        #endregion
     }
 }

@@ -1,0 +1,49 @@
+GET
+/openApi/swap/v1/liquidation/heatmap
+true
+UriParams: {"symbol":"BTC-USDT","recvWindow":5000,"interval":"1d"}
+{
+  "code": 0,
+  "msg": "",
+  "data": {
+    "symbol": "BTC-USDT",
+    "source": "CoinGlass",
+    "updateTime": 1794960000000,
+    "refreshSeconds": 300,
+    "interval": "1d",
+    "startTime": 1794873600000,
+    "endTime": 1794960000000,
+    "klineInterval": "1h",
+    "timeAxis": [
+      1794873600000,
+      1794877200000
+    ],
+    "priceAxis": [
+      "63000",
+      "64000"
+    ],
+    "points": [
+      [
+        0,
+        0,
+        "10.5"
+      ],
+      [
+        1,
+        1,
+        "20"
+      ]
+    ],
+    "maxIntensity": "20",
+    "intensityUnit": "modelIntensity",
+    "klines": [
+      {
+        "time": 1794873600000,
+        "open": "63500",
+        "high": "64000",
+        "low": "63000",
+        "close": "63800"
+      }
+    ]
+  }
+}

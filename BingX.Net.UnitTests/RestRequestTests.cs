@@ -140,6 +140,12 @@ namespace BingX.Net.UnitTests
             await tester.ValidateAsync(client => client.PerpetualFuturesApi.ExchangeData.GetBookTickerAsync("ETHUSDT"), "GetBookTicker", nestedJsonProperty: "data.book_ticker");
             await tester.ValidateAsync(client => client.PerpetualFuturesApi.ExchangeData.GetLastTradePriceAsync("ETHUSDT"), "GetLastTradePrice", nestedJsonProperty: "data");
             await tester.ValidateAsync(client => client.PerpetualFuturesApi.ExchangeData.GetTradingScheduleAsync(), "GetTradingSchedule", nestedJsonProperty: "data");
+            await tester.ValidateAsync(client => client.PerpetualFuturesApi.ExchangeData.GetChartSupportedSymbolsAsync("BTC-USDT"), "GetChartSupportedSymbols", nestedJsonProperty: "data");
+            await tester.ValidateAsync(client => client.PerpetualFuturesApi.ExchangeData.GetLiquidationHeatmapAsync("BTC-USDT", TradingStatisticsInterval.OneDay), "GetLiquidationHeatmap", nestedJsonProperty: "data");
+            await tester.ValidateAsync(client => client.PerpetualFuturesApi.ExchangeData.GetLiquidationLevelsAsync("BTC-USDT"), "GetLiquidationLevels", nestedJsonProperty: "data");
+            await tester.ValidateAsync(client => client.PerpetualFuturesApi.ExchangeData.GetOpenInterestHistoryAsync("BTC-USDT", TradingStatisticsInterval.OneHour), "GetOpenInterestHistory", nestedJsonProperty: "data");
+            await tester.ValidateAsync(client => client.PerpetualFuturesApi.ExchangeData.GetLiquidationStatisticsAsync("BTC-USDT", TradingStatisticsInterval.OneDay), "GetLiquidationStatistics", nestedJsonProperty: "data");
+            await tester.ValidateAsync(client => client.PerpetualFuturesApi.ExchangeData.GetLongShortRatioHistoryAsync("BTC-USDT", TradingStatisticsInterval.OneMonth, LongShortRatioType.Account), "GetLongShortRatioHistory", nestedJsonProperty: "data");
         }
 
         [Test]

@@ -272,5 +272,94 @@ namespace BingX.Net.Interfaces.Clients.PerpetualFuturesApi
         /// <param name="symbol">["<c>symbol</c>"] Symbol, for example `ETH-USDT`</param>
         /// <param name="ct">Cancellation token</param>
         Task<HttpResult<BingXTradingSchedule[]>> GetTradingScheduleAsync(string? symbol = null, CancellationToken ct = default);
+
+        /// <summary>
+        /// Get the symbols supported by the trading statistics charts. Requires a read-only API key.
+        /// <para>
+        /// Docs:<br />
+        /// <a href="https://bingx-api.github.io/docs-v3/#/en/Swap/Trading%20Statistics/Chart%20Supported%20Symbols" /><br />
+        /// Endpoint:<br />
+        /// GET /openApi/swap/v1/quote/chartSymbols
+        /// </para>
+        /// </summary>
+        /// <param name="symbol">["<c>symbol</c>"] Filter by symbol, for example `BTC-USDT`. Omit to return all supported symbols</param>
+        /// <param name="ct">Cancellation token</param>
+        /// <returns></returns>
+        Task<HttpResult<BingXChartSupportedSymbol[]>> GetChartSupportedSymbolsAsync(string? symbol = null, CancellationToken ct = default);
+
+        /// <summary>
+        /// Get the liquidation heatmap for a symbol. Requires a read-only API key.
+        /// <para>
+        /// Docs:<br />
+        /// <a href="https://bingx-api.github.io/docs-v3/#/en/Swap/Trading%20Statistics/Liquidation%20Heatmap" /><br />
+        /// Endpoint:<br />
+        /// GET /openApi/swap/v1/liquidation/heatmap
+        /// </para>
+        /// </summary>
+        /// <param name="symbol">["<c>symbol</c>"] Symbol, for example `BTC-USDT`</param>
+        /// <param name="interval">["<c>interval</c>"] Query time range. Supported values are 12h, 1d, 1w, 1M, 3M, and 1y</param>
+        /// <param name="ct">Cancellation token</param>
+        /// <returns></returns>
+        Task<HttpResult<BingXLiquidationHeatmap>> GetLiquidationHeatmapAsync(string symbol, TradingStatisticsInterval interval, CancellationToken ct = default);
+
+        /// <summary>
+        /// Get the liquidation price distribution for a symbol. Requires a read-only API key.
+        /// <para>
+        /// Docs:<br />
+        /// <a href="https://bingx-api.github.io/docs-v3/#/en/Swap/Trading%20Statistics/Liquidation%20Levels" /><br />
+        /// Endpoint:<br />
+        /// GET /openApi/swap/v1/liquidation/levels
+        /// </para>
+        /// </summary>
+        /// <param name="symbol">["<c>symbol</c>"] Symbol, for example `BTC-USDT`</param>
+        /// <param name="ct">Cancellation token</param>
+        /// <returns></returns>
+        Task<HttpResult<BingXLiquidationLevels>> GetLiquidationLevelsAsync(string symbol, CancellationToken ct = default);
+
+        /// <summary>
+        /// Get open interest history for a symbol. Requires a read-only API key.
+        /// <para>
+        /// Docs:<br />
+        /// <a href="https://bingx-api.github.io/docs-v3/#/en/Swap/Trading%20Statistics/Open%20Interest%20History" /><br />
+        /// Endpoint:<br />
+        /// GET /openApi/swap/v1/openInterest/history
+        /// </para>
+        /// </summary>
+        /// <param name="symbol">["<c>symbol</c>"] Symbol, for example `BTC-USDT`</param>
+        /// <param name="interval">["<c>interval</c>"] Query time range. Supported values are 1h, 4h, 12h, 1d, 1w, 1M, 3M, and 1y</param>
+        /// <param name="ct">Cancellation token</param>
+        /// <returns></returns>
+        Task<HttpResult<BingXOpenInterestHistory>> GetOpenInterestHistoryAsync(string symbol, TradingStatisticsInterval interval, CancellationToken ct = default);
+
+        /// <summary>
+        /// Get long and short liquidation amounts for a symbol. Requires a read-only API key.
+        /// <para>
+        /// Docs:<br />
+        /// <a href="https://bingx-api.github.io/docs-v3/#/en/Swap/Trading%20Statistics/Liquidation%20Statistics" /><br />
+        /// Endpoint:<br />
+        /// GET /openApi/swap/v1/liquidation/statistics
+        /// </para>
+        /// </summary>
+        /// <param name="symbol">["<c>symbol</c>"] Symbol, for example `BTC-USDT`</param>
+        /// <param name="interval">["<c>interval</c>"] Query time range. Supported values are 1h, 4h, 12h, 1d, 1w, 1M, 3M, and 1y</param>
+        /// <param name="ct">Cancellation token</param>
+        /// <returns></returns>
+        Task<HttpResult<BingXLiquidationStatistics>> GetLiquidationStatisticsAsync(string symbol, TradingStatisticsInterval interval, CancellationToken ct = default);
+
+        /// <summary>
+        /// Get long/short ratio history for a symbol. Requires a read-only API key.
+        /// <para>
+        /// Docs:<br />
+        /// <a href="https://bingx-api.github.io/docs-v3/#/en/Swap/Trading%20Statistics/Long%20Short%20Ratio%20History" /><br />
+        /// Endpoint:<br />
+        /// GET /openApi/swap/v1/longShortRatio/history
+        /// </para>
+        /// </summary>
+        /// <param name="symbol">["<c>symbol</c>"] Symbol, for example `BTC-USDT`</param>
+        /// <param name="interval">["<c>interval</c>"] Query time range. Supported values are 12h, 1d, 1w, 1M, 3M, and 1y</param>
+        /// <param name="ratioType">["<c>ratioType</c>"] Ratio type. Omit to return all three series</param>
+        /// <param name="ct">Cancellation token</param>
+        /// <returns></returns>
+        Task<HttpResult<BingXLongShortRatioHistory>> GetLongShortRatioHistoryAsync(string symbol, TradingStatisticsInterval interval, LongShortRatioType? ratioType = null, CancellationToken ct = default);
     }
 }

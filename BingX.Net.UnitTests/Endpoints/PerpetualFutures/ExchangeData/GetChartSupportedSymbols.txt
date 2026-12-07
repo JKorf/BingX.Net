@@ -1,0 +1,20 @@
+GET
+/openApi/swap/v1/quote/chartSymbols
+true
+UriParams: {"symbol":"BTC-USDT","recvWindow":5000}
+{
+  "code": 0,
+  "msg": "",
+  "data": [
+    {
+      "symbol": "BTC-USDT",
+      "chartSupport": {
+        "liquidationHeatmap": true,
+        "liquidationLevels": true,
+        "openInterestHistory": true,
+        "liquidationStatistics": true,
+        "longShortRatio": true
+      }
+    }
+  ]
+}

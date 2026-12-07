@@ -1,0 +1,31 @@
+GET
+/openApi/swap/v1/longShortRatio/history
+true
+UriParams: {"symbol":"BTC-USDT","recvWindow":5000,"interval":"1M","ratioType":"ACCOUNT"}
+{
+  "code": 0,
+  "msg": "",
+  "data": {
+    "symbol": "BTC-USDT",
+    "source": "Binance",
+    "updateTime": 1794960000000,
+    "refreshSeconds": 300,
+    "interval": "1M",
+    "startTime": 1794873600000,
+    "endTime": 1794960000000,
+    "pointInterval": "1h",
+    "series": [
+      {
+        "ratioType": "ACCOUNT",
+        "sourceScope": 1,
+        "exchange": "Binance",
+        "points": [
+          {
+            "time": 1794873600000,
+            "ratio": "1.2"
+          }
+        ]
+      }
+    ]
+  }
+}

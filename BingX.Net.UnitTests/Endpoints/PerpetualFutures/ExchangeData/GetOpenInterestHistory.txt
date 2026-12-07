@@ -1,0 +1,38 @@
+GET
+/openApi/swap/v1/openInterest/history
+true
+UriParams: {"symbol":"BTC-USDT","recvWindow":5000,"interval":"1h"}
+{
+  "code": 0,
+  "msg": "",
+  "data": {
+    "symbol": "BTC-USDT",
+    "source": "CoinGlass",
+    "updateTime": 1794960000000,
+    "refreshSeconds": 300,
+    "interval": "1h",
+    "startTime": 1794873600000,
+    "endTime": 1794960000000,
+    "pointInterval": "1h",
+    "openInterest": "1000",
+    "openInterestValue": "",
+    "changes": [
+      {
+        "interval": "1d",
+        "changeRate": "0.02"
+      }
+    ],
+    "points": [
+      {
+        "time": 1794873600000,
+        "openInterest": "980",
+        "price": "63000"
+      },
+      {
+        "time": 1794877200000,
+        "openInterest": "1000",
+        "price": ""
+      }
+    ]
+  }
+}

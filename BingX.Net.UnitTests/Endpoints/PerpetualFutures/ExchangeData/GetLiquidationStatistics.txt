@@ -1,0 +1,34 @@
+GET
+/openApi/swap/v1/liquidation/statistics
+true
+UriParams: {"symbol":"BTC-USDT","recvWindow":5000,"interval":"1d"}
+{
+  "code": 0,
+  "msg": "",
+  "data": {
+    "symbol": "BTC-USDT",
+    "source": "CoinGlass",
+    "updateTime": 1794960000000,
+    "refreshSeconds": 300,
+    "interval": "1d",
+    "startTime": 1794873600000,
+    "endTime": 1794960000000,
+    "pointInterval": "1h",
+    "overview": [
+      {
+        "interval": "1d",
+        "longLiquidation": "100",
+        "shortLiquidation": "200",
+        "totalLiquidation": "300"
+      }
+    ],
+    "points": [
+      {
+        "time": 1794873600000,
+        "longLiquidation": "100",
+        "shortLiquidation": "200",
+        "price": "63500"
+      }
+    ]
+  }
+}

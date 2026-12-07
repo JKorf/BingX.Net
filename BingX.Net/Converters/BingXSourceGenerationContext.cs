@@ -10,6 +10,12 @@ namespace BingX.Net.Converters
 {
     [JsonSerializable(typeof(BingXResult<BingXCancelReplaceResult>))]
     [JsonSerializable(typeof(BingXResult<BingXTradingSchedule[]>))]
+    [JsonSerializable(typeof(BingXResult<BingXChartSupportedSymbol[]>))]
+    [JsonSerializable(typeof(BingXResult<BingXLiquidationHeatmap>))]
+    [JsonSerializable(typeof(BingXResult<BingXLiquidationLevels>))]
+    [JsonSerializable(typeof(BingXResult<BingXOpenInterestHistory>))]
+    [JsonSerializable(typeof(BingXResult<BingXLiquidationStatistics>))]
+    [JsonSerializable(typeof(BingXResult<BingXLongShortRatioHistory>))]
 
     [JsonSerializable(typeof(IEnumerable<BingXPlaceOrderRequest>))]
     [JsonSerializable(typeof(IEnumerable<BingXFuturesPlaceOrderRequest>))]

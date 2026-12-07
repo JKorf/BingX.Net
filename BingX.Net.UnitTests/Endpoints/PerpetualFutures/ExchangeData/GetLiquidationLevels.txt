@@ -1,0 +1,30 @@
+GET
+/openApi/swap/v1/liquidation/levels
+true
+UriParams: {"symbol":"BTC-USDT","recvWindow":5000}
+{
+  "code": 0,
+  "msg": "",
+  "data": {
+    "symbol": "BTC-USDT",
+    "source": "CoinGlass",
+    "updateTime": 1794960000000,
+    "refreshSeconds": 300,
+    "currentPrice": "63500",
+    "intensityUnit": "modelIntensity",
+    "points": [
+      {
+        "price": "63000",
+        "currentIntensity": "10",
+        "cumulativeLong": "10",
+        "cumulativeShort": null
+      },
+      {
+        "price": "64000",
+        "currentIntensity": "20",
+        "cumulativeLong": null,
+        "cumulativeShort": "20"
+      }
+    ]
+  }
+}
