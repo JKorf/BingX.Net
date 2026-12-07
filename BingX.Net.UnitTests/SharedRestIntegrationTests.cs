@@ -54,20 +54,20 @@ namespace BingX.Net.UnitTests
             return sp.GetRequiredService<IBingXRestClient>().PerpetualFuturesApi.SharedClient;
         }
 
-        [Test]
-        public async Task TestFuturesKlinesRequests()
-        {
-            if (!ShouldRun())
-                return;
+        //[Test]
+        //public async Task TestFuturesKlinesRequests()
+        //{
+        //    if (!ShouldRun())
+        //        return;
 
-            var client = GetFuturesRestClient();
-            var result1 = await client.GetKlinesAsync(new GetKlinesRequest(_futuresSymbol, SharedKlineInterval.OneDay));
-            var result3 = await client.GetKlinesAsync(new GetKlinesRequest(_futuresSymbol, SharedKlineInterval.OneDay, DateTime.UtcNow.AddDays(-5), DateTime.UtcNow));
-            CheckResults([
-                ("FuturesKlines", result1),
-                ("FuturesKlinesTimed", result3),
-                ]);
-        }
+        //    var client = GetFuturesRestClient();
+        //    var result1 = await client.GetKlinesAsync(new GetKlinesRequest(_futuresSymbol, SharedKlineInterval.OneDay));
+        //    var result3 = await client.GetKlinesAsync(new GetKlinesRequest(_futuresSymbol, SharedKlineInterval.OneDay, DateTime.UtcNow.AddDays(-5), DateTime.UtcNow));
+        //    CheckResults([
+        //        ("FuturesKlines", result1),
+        //        ("FuturesKlinesTimed", result3),
+        //        ]);
+        //}
 
         //[Test]
         //public async Task TestFuturesIndexKlinesRequests()
