@@ -153,7 +153,8 @@ namespace BingX.Net.Clients.PerpetualFuturesApi
                     x.WithStreamId(stream)
                     .WithSymbol(symbol)
                     .WithDataTimestamp(x.Data.Timestamp, GetTimeOffset())
-                    .WithSequenceNumber(x.Data.LastUpdateId));
+                    .WithSequenceNumber(x.Data.LastUpdateId)
+                    .WithUpdateType(x.Data.Action == "all" ? SocketUpdateType.Snapshot : SocketUpdateType.Update));
             }, false);
             return await SubscribeAsync(BaseAddress.AppendPath("swap-market"), subscription, ct).ConfigureAwait(false);
         }

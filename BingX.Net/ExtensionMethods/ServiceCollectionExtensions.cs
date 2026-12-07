@@ -15,6 +15,7 @@ using Microsoft.Extensions.Configuration;
 using CryptoExchange.Net.Interfaces.Clients;
 using System.Threading;
 using CryptoExchange.Net.SharedApis;
+using CryptoExchange.Net.OrderBook.V2.Interfaces;
 
 namespace Microsoft.Extensions.DependencyInjection
 {
@@ -78,6 +79,7 @@ namespace Microsoft.Extensions.DependencyInjection
             services.Add(new ServiceDescriptor(typeof(IBingXSocketClient), x => { return new BingXSocketClient(x.GetRequiredService<IOptions<BingXSocketOptions>>(), x.GetRequiredService<ILoggerFactory>()); }, socketClientLifeTime ?? ServiceLifetime.Singleton));
 
             services.AddTransient<IBingXOrderBookFactory, BingXOrderBookFactory>();
+            services.AddTransient<IClientOrderBookFactory, BingXClientOrderBookFactory>();
             services.AddTransient<IBingXTrackerFactory, BingXTrackerFactory>();
             services.AddTransient<ITrackerFactory, BingXTrackerFactory>();
             services.AddSingleton<IBingXUserClientProvider, BingXUserClientProvider>(x =>

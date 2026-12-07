@@ -28,6 +28,7 @@ namespace BingX.Net.Interfaces.Clients.SpotApi
         ISubscribeBalancesSocket,
         ISubscribePositionsSocket,
         ISubscribeFuturesOrdersSocket,
-        ISubscribeKlinesSocket
+        ISubscribeKlinesSocket,
+        ISubscribeIncrementalOrderBookSocket
     { }
 }

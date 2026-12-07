@@ -32,7 +32,7 @@ namespace BingX.Net.Clients.SpotApi
 
             var result = await _api.ExchangeData.GetOrderBookAsync(
                 request.Symbol!.GetSymbol(FormatSymbol),
-                limit: request.Limit,
+                limit: request.Limit ?? 2000,
                 ct: ct).ConfigureAwait(false);
             if (!result.Success)
                 return HttpResult.Fail<SharedOrderBook>(result);

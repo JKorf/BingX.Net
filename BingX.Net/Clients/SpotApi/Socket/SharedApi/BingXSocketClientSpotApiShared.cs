@@ -41,7 +41,8 @@ namespace BingX.Net.Clients.SpotApi
                 SubscribeKlineOptions,
                 SubscribeBookTickerOptions,
                 SubscribeBalanceOptions,
-                SubscribeSpotOrderOptions
+                SubscribeSpotOrderOptions,
+                SubscribeIncrementalOrderBookOptions
                 );
         }
 

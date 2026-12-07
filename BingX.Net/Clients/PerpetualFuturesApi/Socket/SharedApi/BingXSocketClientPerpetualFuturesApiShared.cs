@@ -42,7 +42,8 @@ namespace BingX.Net.Clients.PerpetualFuturesApi
                 SubscribeBookTickerOptions,
                 SubscribeBalanceOptions,
                 SubscribeFuturesOrderOptions,
-                SubscribePositionOptions
+                SubscribePositionOptions,
+                SubscribeIncrementalOrderBookOptions
                 );
         }
 

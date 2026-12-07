@@ -166,6 +166,7 @@ namespace BingX.Net.Clients.SpotApi
             {
                 onMessage(
                     x.WithStreamId(stream)
+                    .WithUpdateType(x.Data.Action == "all" ? SocketUpdateType.Snapshot : SocketUpdateType.Update)
                     .WithSymbol(symbol)
                     .WithSequenceNumber(x.Data.LastUpdateId));
             }, false);
