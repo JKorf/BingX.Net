@@ -15,7 +15,7 @@ namespace BingX.Net.Clients.SpotApi
     internal partial class BingXRestClientSpotApi : BingXRestClientApi, IBingXRestClientSpotApi
     {
         #region fields 
-        private readonly BingXRestClientSpotSharedApi _sharedApi;
+        private readonly Lazy<BingXRestClientSpotSharedApi> _sharedApi;
 
         protected override ErrorMapping ErrorMapping => BingXErrors.SpotErrors;
         #endregion
@@ -37,7 +37,7 @@ namespace BingX.Net.Clients.SpotApi
             ExchangeData = new BingXRestClientSpotApiExchangeData(_logger, this);
             Trading = new BingXRestClientSpotApiTrading(_logger, this);
 
-            _sharedApi = new BingXRestClientSpotSharedApi(this);
+            _sharedApi = new(() => new BingXRestClientSpotSharedApi(this));
         }
         #endregion
 
@@ -48,9 +48,9 @@ namespace BingX.Net.Clients.SpotApi
             => ExchangeData.GetServerTimeAsync();
 
         /// <inheritdoc />
-        public IBingXRestClientSpotApiShared SharedClient => _sharedApi;
+        public IBingXRestClientSpotApiShared SharedClient => _sharedApi.Value;
         /// <inheritdoc />
-        public IBingXRestClientSpotSharedApi SharedApi => _sharedApi;
+        public IBingXRestClientSpotSharedApi SharedApi => _sharedApi.Value;
 
     }
 }
