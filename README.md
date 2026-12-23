@@ -232,6 +232,9 @@ BingX.Net is developed with care, and efforts are made to address issues as they
 BingX.Net may include a default client reference on supported order requests. BingX may use this reference to provide compensation that supports ongoing development and maintenance. The reference serves as attribution at no additional cost to you.
 
 ## Release notes
+* Version 4.12.1 - 23 Dec 2026
+    * Fixed missing BingXStopOrderRequest json annotation
+
 * Version 4.12.0 - 17 Dec 2026
     * Updated CryptoExchange.Net to v13.9.0
     * Updated Shared API implementations to Lazy to reduce overhead when not used
