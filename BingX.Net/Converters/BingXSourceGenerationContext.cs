@@ -8,6 +8,8 @@ using System.Text.Json.Serialization;
 
 namespace BingX.Net.Converters
 {
+    [JsonSerializable(typeof(BingXStopOrderRequest))]
+
     [JsonSerializable(typeof(BingXResult<BingXCancelReplaceResult>))]
     [JsonSerializable(typeof(BingXResult<BingXTradingSchedule[]>))]
     [JsonSerializable(typeof(BingXResult<BingXChartSupportedSymbol[]>))]
